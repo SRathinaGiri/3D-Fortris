@@ -16,6 +16,7 @@ import { GrabControls, snapAxis, CEILING_FIT, CUTTER_OUT } from './grab.js';
 import { TwinControl } from './twin.js';
 import { OrientationPicker } from './picker.js';
 import { VRRig, VR_PRESETS } from './vrrig.js';
+import { CardboardHead } from './cardboard.js';
 import { PROGRESS_KEY, loadProgress, saveProgress, parseProgress, mergeProgress, addScore } from './progress.js';
 
 // Buttons the phone controller may press (anything else on the data channel is ignored)
@@ -48,6 +49,8 @@ class GameApp {
     this.scene = new THREE.Scene();
     this.renderer = new StereoRenderEngine(document.getElementById('gameCanvas'));
     this.scene.add(this.renderer.cameraGroup);
+    this.cardboard = new CardboardHead(); // phone VR: head tracking from the motion sensors
+    this.renderer.headQuaternion = this.cardboard.quaternion;
     this.scene.add(this.vrHud);
     this.well = new WellView(this.scene, this.renderer.renderer);
     this.controls = new ControlsHandler();
@@ -68,6 +71,7 @@ class GameApp {
     this.vrrig = new VRRig(this);
     this.picker = new OrientationPicker(this); // ROTATE mode, tap the piece: every orientation to choose from
     this.bindDialogPointer();
+    this.bindCardboardTaps();
 
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'hidden') {
@@ -123,6 +127,25 @@ class GameApp {
     if (this.inVR) this.applyVR();
     this.state = 'PLAYING';
     this.hud.showBanner(`LEVEL ${this.game.level}`, resume && saved ? `Welcome back · line it up, it falls in ${AUTO_RELEASE_MS / 1000} s` : `Line it up: it falls in ${AUTO_RELEASE_MS / 1000} s · ✂ cutter = drop now`, '#00f0ff', 2.2);
+  }
+
+  /**
+   * Phone VR (cardboard): the screen sits inside the viewer, so a tap (the viewer's button) recentres
+   * the view on where the head points now, and a double tap pauses (to change the mode or quit).
+   * The taps are caught before the drag / grab handlers, which have no use here.
+   */
+  bindCardboardTaps() {
+    const frame = document.getElementById('viewportFrame');
+    let last = 0;
+    frame.addEventListener('pointerdown', e => {
+      if (this.renderer.mode !== 'cardboard' || this.inVR) return;
+      if (e.target.closest && e.target.closest('button, input, .modal-card, .modal-overlay:not(.hidden)')) return;
+      e.stopPropagation(); e.preventDefault();
+      const now = performance.now();
+      if (now - last < 350) { last = 0; if (this.state === 'PLAYING') this.togglePause(); return; }
+      last = now;
+      this.cardboard.recenter();
+    }, { capture: true });
   }
 
   togglePause() {

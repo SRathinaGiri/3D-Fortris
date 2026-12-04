@@ -52,6 +52,7 @@ Moves are relative to the camera: ↑ always means "away from you".
 
 - **2D**, **Parallel** and **Cross-eye** side-by-side, **Anaglyph** (red/cyan glasses), and **Smart glasses** half-SBS (RayNeo, XREAL, Rokid, TCL).
 - The depth adjusts itself with the camera distance, and the score panels float inside the 3D scene, so they read correctly in every mode.
+- **Phone VR (Cardboard-style viewer):** choose **Phone VR 🥽**, turn the phone sideways and put it in the viewer. Turn your head to look around the well; play with a Bluetooth gamepad, a keyboard or the phone controller. Tap the screen (or the viewer's button) to recentre, double-tap to pause. Works in the Android app too.
 - **Meta Quest (WebXR):** tap **🥽 VR** in the Quest browser. The well appears about a metre in front of you, its floor below your eyes, so you look down into it.
   - **Play:** the **right stick** moves the piece (left-handed: menu → Controls → 🥽 swaps the hands). Point and pull the **trigger**: drag on the piece to slide it, click it to pick a turn, click the ✂ cutter to drop. **A / X** drops too.
   - **Move the well while you play:** the **other stick** turns the well (left / right) and pushes it away or pulls it closer (forward / back). **Squeeze that hand's grip** to grab the well and carry it with your hand; **squeeze both grips** and pull your hands apart or together to make it bigger or smaller.
@@ -76,7 +77,7 @@ Once installed it works fully offline. No account, no ads, no tracking.
 
 ## 📱 Android app
 
-Download the `.apk` from the [latest release](https://github.com/SRathinaGiri/3D-Fortris/releases/latest) and open it on your phone (allow installing from your browser when asked). Later APKs install over it and keep your progress. It is the same app as **3D Fortris** on Google Play (`giri.Fortis`).
+Download the `.apk` from the [latest release](https://github.com/SRathinaGiri/3D-Fortris/releases/latest) and open it on your phone (allow installing from your browser when asked). Later APKs install over it and keep your progress.
 
 <sub>For developers: `npm run sync` copies the game into the Capacitor project in `android/`. Every push to `main` runs `.github/workflows/android-apk.yml`, which builds a signed APK and an `.aab` for Google Play and publishes them as a release; it needs the repository secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD` and, if needed, `ANDROID_KEY_ALIAS`. Without them it only checks that the app builds.</sub>
 

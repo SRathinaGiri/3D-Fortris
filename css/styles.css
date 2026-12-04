@@ -365,3 +365,10 @@ details.fold[open] .fold-caret { transform: rotate(180deg); }
   .joy-row { grid-template-columns: repeat(8, 1fr); margin-top: 18px; }
   .joy-row .pad-btn { min-height: 44px; font-size: 1rem; }
 }
+
+/* Phone VR (cardboard): the 3D view fills the whole screen, nothing else on top (the phone is inside a viewer) */
+#gamePage.cardboard { display: block; padding: 0; background: #000; }
+#gamePage.cardboard .stage { position: fixed; inset: 0; z-index: 5; }
+#gamePage.cardboard .game-toolbar,
+#gamePage.cardboard .pad-cluster { display: none !important; }
+#gamePage.cardboard .viewport-frame { border: 0; border-radius: 0; box-shadow: none; }

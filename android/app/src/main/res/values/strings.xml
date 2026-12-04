@@ -2,6 +2,6 @@
 <resources>
     <string name="app_name">3D Fortris</string>
     <string name="title_activity_main">3D Fortris</string>
-    <string name="package_name">giri.Fortis</string>
-    <string name="custom_url_scheme">giri.Fortis</string>
+    <string name="package_name">com.srathinagiri.fortris</string>
+    <string name="custom_url_scheme">com.srathinagiri.fortris</string>
 </resources>

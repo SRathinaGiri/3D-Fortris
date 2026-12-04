@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Fortris3D">
-  <link rel="stylesheet" href="./css/styles.css?v=2.7.0">
+  <link rel="stylesheet" href="./css/styles.css?v=2.8.0">
   <!-- Three.js r128, bundled locally so the PWA works fully offline -->
   <script src="./js/lib/three.min.js"></script>
   <!-- PeerJS 1.5.5 (MIT, bundled locally): phone-controller pairing only. See js/lib/peerjs.LICENSE.txt -->
@@ -33,7 +33,7 @@
           </g>
         </svg>
         <span>3D Fortris</span>
-        <span class="version-badge">v2.7.0</span>
+        <span class="version-badge">v2.8.0</span>
       </div>
       <div class="header-controls">
         <button class="icon-btn install-btn" id="installBtn" style="display:none" title="Install as an app on this device">📲 Install app</button>
@@ -115,6 +115,7 @@
           <button class="mode-btn" data-mode="cross">Cross-Eye 3D</button>
           <button class="mode-btn" data-mode="anaglyph">Anaglyph 🔴🔵</button>
           <button class="mode-btn" data-mode="hsbs" title="Half side-by-side 16:9 for RayNeo / XREAL / Rokid / TCL glasses">Smart Glasses (HSBS)</button>
+          <button class="mode-btn" data-mode="cardboard" title="Phone in a Cardboard-style VR viewer: turn your head to look around; play with a gamepad or the phone controller">Phone VR 🥽</button>
         </div>
         <div class="slider-group" title="Stereo strength (eye separation, scaled to viewing distance)">
           <label>3D Depth</label>
@@ -163,6 +164,7 @@
               <button class="mode-btn" data-mode="cross">Cross-Eye</button>
               <button class="mode-btn" data-mode="anaglyph">Anaglyph</button>
               <button class="mode-btn" data-mode="hsbs">HSBS</button>
+              <button class="mode-btn" data-mode="cardboard">Phone VR</button>
             </div>
             <div class="slider-group">
               <label>3D Depth</label>
@@ -224,6 +226,7 @@
       <h3>3D viewing modes</h3>
       <ul>
         <li><strong>Parallel 3D</strong>: left image for left eye — cardboard viewers or parallel free-viewing.</li>
+        <li><strong>Phone VR</strong>: put the phone in a Cardboard-style VR viewer and turn your head to look around the well. Play with a Bluetooth gamepad, a keyboard or the phone controller. Tap the screen (or the viewer's button) to recentre the view; double-tap to pause.</li>
         <li><strong>Cross-Eye 3D</strong>: cross your eyes until a third image fuses in the middle.</li>
         <li><strong>Anaglyph</strong>: red/cyan glasses.</li>
         <li><strong>Smart Glasses (HSBS)</strong>: 16:9 half side-by-side for RayNeo Air, XREAL, Rokid, TCL — switch the glasses to 3D SBS mode.</li>
@@ -283,23 +286,24 @@
   <script type="importmap">
   {
     "imports": {
-      "./js/config.js": "./js/config.js?v=2.7.0",
-      "./js/game.js": "./js/game.js?v=2.7.0",
-      "./js/renderer.js": "./js/renderer.js?v=2.7.0",
-      "./js/well.js": "./js/well.js?v=2.7.0",
-      "./js/controls.js": "./js/controls.js?v=2.7.0",
-      "./js/hud3d.js": "./js/hud3d.js?v=2.7.0",
-      "./js/audio.js": "./js/audio.js?v=2.7.0",
-      "./js/ui.js": "./js/ui.js?v=2.7.0",
-      "./js/link.js": "./js/link.js?v=2.7.0",
-      "./js/progress.js": "./js/progress.js?v=2.7.0",
-      "./js/grab.js": "./js/grab.js?v=2.7.0",
-      "./js/twin.js": "./js/twin.js?v=2.7.0",
-      "./js/picker.js": "./js/picker.js?v=2.7.0",
-      "./js/vrrig.js": "./js/vrrig.js?v=2.7.0"
+      "./js/config.js": "./js/config.js?v=2.8.0",
+      "./js/game.js": "./js/game.js?v=2.8.0",
+      "./js/renderer.js": "./js/renderer.js?v=2.8.0",
+      "./js/well.js": "./js/well.js?v=2.8.0",
+      "./js/controls.js": "./js/controls.js?v=2.8.0",
+      "./js/hud3d.js": "./js/hud3d.js?v=2.8.0",
+      "./js/audio.js": "./js/audio.js?v=2.8.0",
+      "./js/ui.js": "./js/ui.js?v=2.8.0",
+      "./js/link.js": "./js/link.js?v=2.8.0",
+      "./js/progress.js": "./js/progress.js?v=2.8.0",
+      "./js/grab.js": "./js/grab.js?v=2.8.0",
+      "./js/twin.js": "./js/twin.js?v=2.8.0",
+      "./js/picker.js": "./js/picker.js?v=2.8.0",
+      "./js/vrrig.js": "./js/vrrig.js?v=2.8.0",
+      "./js/cardboard.js": "./js/cardboard.js?v=2.8.0"
     }
   }
   </script>
-  <script type="module" src="./js/app.js?v=2.7.0"></script>
+  <script type="module" src="./js/app.js?v=2.8.0"></script>
 </body>
 </html>

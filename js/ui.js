@@ -8,7 +8,7 @@ import { PROGRESS_KEY, freshProgress } from './progress.js';
 
 const SETTINGS_KEY = '3d_fortris_settings';
 const PAD_LABEL = { auto: 'Auto', on: 'On', off: 'Off' };
-const MODE_NAME = { '2d': '2D', parallel: 'Parallel 3D', cross: 'Cross-Eye 3D', anaglyph: 'Anaglyph', hsbs: 'Smart Glasses' };
+const MODE_NAME = { '2d': '2D', parallel: 'Parallel 3D', cross: 'Cross-Eye 3D', anaglyph: 'Anaglyph', hsbs: 'Smart Glasses', cardboard: 'Phone VR' };
 const REPEAT_DELAY = 220, REPEAT_RATE = 85; // ms, held on-screen arrows
 
 const $ = id => document.getElementById(id);
@@ -116,7 +116,10 @@ export class UIManager {
   setStereoMode(mode) {
     document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
     // Side-by-side needs a 2:1 view: on a landscape phone the pads then float over it (see CSS .dual)
-    document.getElementById('gamePage').classList.toggle('dual', ['parallel', 'cross', 'hsbs'].includes(mode));
+    document.getElementById('gamePage').classList.toggle('dual', ['parallel', 'cross', 'hsbs', 'cardboard'].includes(mode));
+    document.getElementById('gamePage').classList.toggle('cardboard', mode === 'cardboard');
+    // Phone VR follows the head with the motion sensors (asked for here: a tap, as iOS requires)
+    if (mode === 'cardboard') this.app.cardboard.start(); else this.app.cardboard.stop();
     this.app.renderer.setMode(mode);
     if (!this.loading) this.syncPad();
     // Changed mid-game (a tap, so allowed): side-by-side modes need landscape, re-lock to match

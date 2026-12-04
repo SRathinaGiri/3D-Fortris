@@ -7,7 +7,7 @@
    to the #stage box (the touch pad and toolbar sit around it).
    ========================================================================== */
 
-export const STEREO_MODES = ['2d', 'parallel', 'cross', 'anaglyph', 'hsbs'];
+export const STEREO_MODES = ['2d', 'parallel', 'cross', 'anaglyph', 'hsbs', 'cardboard'];
 
 export class StereoRenderEngine {
   constructor(canvasElement) {
@@ -36,6 +36,7 @@ export class StereoRenderEngine {
     this.cameraR = new THREE.PerspectiveCamera(this.fov, 1, 0.1, 400);
     this.cameraGroup.add(this.mainCamera, this.cameraL, this.cameraR);
 
+    this.headQuaternion = null; // phone VR (cardboard): head turn from the motion sensors, set by the app
     this.onModeChange = null;
     this.onBeforeEyes = null; // (eyeAspect) => void, lets the HUD fit the eye frustum
 
@@ -67,7 +68,7 @@ export class StereoRenderEngine {
     this.anaglyphScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.anaglyphMaterial));
   }
 
-  get isDualView() { return this.mode === 'parallel' || this.mode === 'cross' || this.mode === 'hsbs'; }
+  get isDualView() { return this.mode === 'parallel' || this.mode === 'cross' || this.mode === 'hsbs' || this.mode === 'cardboard'; }
 
   setMode(newMode) {
     if (!STEREO_MODES.includes(newMode)) return;
@@ -90,7 +91,7 @@ export class StereoRenderEngine {
   eyeAspect() {
     const size = this.renderer.getSize(new THREE.Vector2());
     if (this.mode === 'hsbs') return 16 / 9; // optics stretch each half back to 16:9
-    if (this.mode === 'parallel' || this.mode === 'cross') return (size.x / 2) / size.y;
+    if (this.mode === 'parallel' || this.mode === 'cross' || this.mode === 'cardboard') return (size.x / 2) / size.y;
     return size.x / size.y;
   }
 
@@ -106,6 +107,9 @@ export class StereoRenderEngine {
     const halfEye = this.eyeDistance / 2.0;
     const eyeAspect = this.eyeAspect();
 
+    // Phone VR: the head turn sits on the eye camera, inside the rig that orbits the well
+    if (this.mode === 'cardboard' && this.headQuaternion) this.mainCamera.quaternion.copy(this.headQuaternion);
+    else this.mainCamera.quaternion.identity();
     this.mainCamera.aspect = eyeAspect;
     this.mainCamera.fov = this.fov;
     this.mainCamera.updateProjectionMatrix();
@@ -174,7 +178,10 @@ export class StereoRenderEngine {
     const availH = Math.max(160, (stage && stage.clientHeight ? stage.clientHeight : window.innerHeight) - 4);
 
     let w, h;
-    if (this.mode === 'parallel' || this.mode === 'cross') {
+    if (this.mode === 'cardboard') {
+      // Phone VR: the whole screen, one half per eye (the viewer's lenses do the rest)
+      w = window.innerWidth; h = window.innerHeight;
+    } else if (this.mode === 'parallel' || this.mode === 'cross') {
       // Exact 2:1 so each eye gets a square image (cardboard / free-viewing)
       h = Math.min(availH, availW / 2, 800);
       w = h * 2;

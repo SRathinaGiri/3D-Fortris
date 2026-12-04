@@ -20,16 +20,15 @@ jobs:
     env:
       KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
       KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-      # giri.Fortis is already on Google Play: sign with that app's own upload key, not the Calendar/Rummy key.
-      KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS || 'srgcalendar' }}
       APP_TITLE: "3D Fortris"
       FILE_BASE: "3DFortris"
     steps:
       - name: Check for the signing key
         run: |
-          if [ -n "$KEYSTORE_B64" ] && [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ]; then echo "SIGNED=true" >> "$GITHUB_ENV"; else
+          if [ -n "$KEYSTORE_B64" ] && [ -n "$KEYSTORE_PASSWORD" ]; then echo "SIGNED=true" >> "$GITHUB_ENV"; else
             echo "SIGNED=false" >> "$GITHUB_ENV"
-            echo "::warning::No signing key yet, so this run only checks that the app builds (a debug APK, kept as a workflow artifact; nothing is released). Add the repository secrets ANDROID_KEYSTORE_BASE64 and ANDROID_KEYSTORE_PASSWORD (Settings → Secrets and variables → Actions), and ANDROID_KEY_ALIAS. 3D Fortris is on Google Play as giri.Fortis, so these must be the SAME key that signed the Play app until now (its upload key)."
+            echo "::warning::No signing key yet, so this run only checks that the app builds (a debug APK, kept as a workflow artifact; nothing is released). Add the repository secrets ANDROID_KEYSTORE_BASE64 and ANDROID_KEYSTORE_PASSWORD (Settings → Secrets and variables → Actions), and ANDROID_KEY_ALIAS if the alias is not 'srgcalendar'."
           fi
 
       - uses: actions/checkout@v5

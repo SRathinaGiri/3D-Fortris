@@ -1,4 +1,4 @@
-package giri.Fortis;
+package com.srathinagiri.fortris;
 
 import com.getcapacitor.BridgeActivity;
 
